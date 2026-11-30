@@ -84,3 +84,12 @@ test('replaceRange', () => {
   s.replaceRange(5, 11)
   expect(s.toString()).toBe('hello,whether or ')
 })
+
+test('overwriteNode applies offset to node content', () => {
+  const s = new MagicStringAST('<script>foo(); bar()</script>')
+  const offset = 8
+  const a = { start: 0, end: 5 } as any
+  const b = { start: 7, end: 12 } as any
+  s.overwriteNode(a, b, { offset })
+  expect(s.toString()).toBe('<script>bar(); bar()</script>')
+})

@@ -79,7 +79,9 @@ export class MagicStringAST implements MagicString {
     if (isEmptyNodes(node)) return this
 
     const _content =
-      typeof content === 'string' ? content : this.sliceNode(content)
+      typeof content === 'string'
+        ? content
+        : this.sliceNode(content, { offset })
     this.s.overwrite(...this.getNodePos(node, offset), _content, options)
     return this
   }
